@@ -1,4 +1,4 @@
-FROM ubuntu:noble
+FROM ubuntu:resolute
 
 ARG BAREOS_VERSION="25.1.3"
 ARG POSTGRES_VERSION
@@ -38,6 +38,8 @@ RUN apt-get update && apt-get install -y \
   libreadline-dev \
   libtirpc-dev \
   liblzo2-dev \
+  nodejs \
+  npm \
   php-fpm \
   postgresql-common \
   protobuf-compiler-grpc \
@@ -53,19 +55,6 @@ RUN apt-get update && apt-get install -y \
   libpam-wrapper
 
 RUN /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -i -v $POSTGRES_VERSION
-
-# The webui-vue dist must be built from source in git checkouts, and its
-# toolchain (vite 8) needs node >= 22.12, newer than anything in noble
-ENV NODE_VERSION=22.23.2
-RUN case "$(dpkg --print-architecture)" in \
-    amd64) NODE_ARCH=x64   NODE_SHA256=d60acfe00a2932254bb0ad20e01b0d74397a0875595de719654b214f4b03f307 ;; \
-    arm64) NODE_ARCH=arm64 NODE_SHA256=fff4078c5def658577f92c88db7db3bc0072924bfb93fe52c1e744a54e94abb8 ;; \
-    *) echo "unsupported architecture" >&2; exit 1 ;; \
-  esac \
-  && curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" -o /tmp/node.tar.xz \
-  && echo "${NODE_SHA256}  /tmp/node.tar.xz" | sha256sum -c - \
-  && tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 \
-  && rm /tmp/node.tar.xz
 
 # The webui-vue build runs an unconditional `npm audit`, so advisories
 # published after a Bareos release break rebuilds of that release. The
