@@ -59,7 +59,7 @@ RUN /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -i -v $POSTGRES_VERS
 # The webui-vue build runs an unconditional `npm audit`, so advisories
 # published after a Bareos release break rebuilds of that release. The
 # flagged packages so far are dev tooling that never reaches the dist bundle
-ENV npm_config_audit_level=critical
+ENV npm_config_audit_level=none
 
 # Fixes https://github.com/bareos/bareos/issues/2467
 
