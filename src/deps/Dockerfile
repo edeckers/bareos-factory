@@ -1,6 +1,6 @@
 FROM ubuntu:resolute
 
-ARG BAREOS_VERSION="25.1.3"
+ARG BAREOS_VERSION="26.0.0"
 ARG POSTGRES_VERSION
 
 LABEL maintainer="rough.grip1725@fastmail.com"
