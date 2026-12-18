@@ -60,7 +60,7 @@ The mainline branch (`develop`) ships exactly one major line, and `bump.sh` rewr
 
 So the propose step reads the mainline major from `.bareos-version` (before the bump rewrites it) and routes per version:
 
-- **Mainline major** (same major as `.bareos-version`): `create-pr.sh`, a PR into `develop`. Merging it advances the mainline, which is why develop always reflects the latest.
+- **Mainline or newer major** (same or higher major than `.bareos-version`): `create-pr.sh`, a PR into `develop`. Merging it advances the mainline, which is why develop always reflects the latest, including when Bareos starts a new major.
 - **Older tracked major**: `open-bump-issue.sh`, a branch plus a tracking issue, never merged. You tag the release straight off that branch.
 
 This is also why a back-major release needs no merge: the build reads the version from the file on the tagged commit, not from develop, so tagging an older-major branch builds that version while develop stays put.
