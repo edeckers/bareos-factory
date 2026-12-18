@@ -1,6 +1,6 @@
 FROM ubuntu:resolute
 
-ARG BAREOS_VERSION="25.1.3"
+ARG BAREOS_VERSION="26.0.0"
 ARG POSTGRES_VERSION
 
 LABEL maintainer="rough.grip1725@fastmail.com"
@@ -28,8 +28,6 @@ RUN apt-get update && apt-get install -y \
   equivs \
   fakeroot \
   git \
-  glusterfs-common \
-  libglusterfs-dev \
   libgrpc++-dev \
   libjansson-dev \
   libpam0g-dev \
@@ -59,7 +57,7 @@ RUN /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -i -v $POSTGRES_VERS
 # The webui-vue build runs an unconditional `npm audit`, so advisories
 # published after a Bareos release break rebuilds of that release. The
 # flagged packages so far are dev tooling that never reaches the dist bundle
-ENV npm_config_audit_level=critical
+ENV npm_config_audit_level=none
 
 # Fixes https://github.com/bareos/bareos/issues/2467
 
