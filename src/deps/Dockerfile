@@ -28,8 +28,6 @@ RUN apt-get update && apt-get install -y \
   equivs \
   fakeroot \
   git \
-  glusterfs-common \
-  libglusterfs-dev \
   libgrpc++-dev \
   libjansson-dev \
   libpam0g-dev \
